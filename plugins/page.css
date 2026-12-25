@@ -1,0 +1,66 @@
+/* Shared by the plugin help and privacy pages. Same type and colours as the homepage. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+	--ink: #0d0d0c; --ink-line: #2d2c28; --cream: #f2eee3; --cream-line: #d8d2c2;
+	--hot: #ff5428; --hot-text: #b52f08; --mute-ink: #a9a69b; --mute-cream: #55524a;
+	--display: "Fraunces", "Iowan Old Style", Georgia, serif;
+	--mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	--text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.65 var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--hot); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.wrap { width: min(1240px, calc(100% - 56px)); margin-inline: auto; }
+.mono { font: 500 13px/1.5 var(--mono); letter-spacing: 0.02em; }
+.skip { position: absolute; left: -999px; top: 8px; padding: 10px 14px; background: var(--hot); color: var(--ink); font-weight: 700; }
+.skip:focus { left: 12px; z-index: 20; }
+
+header { background: var(--ink); color: var(--cream); padding-bottom: clamp(40px, 6vw, 80px); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 26px; }
+.bar .mark { font: 700 15px/1 var(--mono); letter-spacing: 0.08em; text-decoration: none; }
+.bar nav { display: flex; gap: 28px; }
+.bar nav a { color: var(--mute-ink); text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--cream); text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; }
+h1 { margin-top: clamp(24px, 5vw, 64px); font-family: var(--display); font-weight: 800; font-size: clamp(48px, 9vw, 128px); line-height: 0.92; letter-spacing: -0.04em; }
+.lede { max-width: 56ch; margin-top: 24px; color: var(--mute-ink); font-size: 20px; }
+
+.sheet { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px clamp(32px, 7vw, 112px); padding-block: clamp(48px, 7vw, 96px); align-items: start; }
+.toc { position: sticky; top: 28px; }
+.toc ol { padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.toc a { display: block; padding: 10px 0; border-bottom: 1px solid var(--cream-line); text-decoration: none; }
+.toc a:hover { color: var(--hot-text); }
+.body { max-width: 720px; }
+.body section { scroll-margin-top: 28px; }
+.body section + section { margin-top: clamp(44px, 6vw, 72px); padding-top: clamp(28px, 4vw, 44px); border-top: 2px solid var(--ink); }
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1; letter-spacing: -0.03em; }
+h3 { margin-top: 32px; font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+.body p, .body ul, .body ol { margin-top: 16px; }
+.body h3 + p { margin-top: 8px; }
+.body ul, .body ol { padding-left: 22px; }
+.body li + li { margin-top: 8px; }
+.body li::marker { color: var(--hot-text); font-weight: 700; }
+.quiet { color: var(--mute-cream); }
+.rows { margin-top: 24px; border-top: 1px solid var(--ink); }
+.rows div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--cream-line); }
+.rows dt { font-weight: 700; }
+.rows dd { color: var(--mute-cream); }
+
+footer { background: var(--ink); color: var(--mute-ink); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 30px; }
+
+@media (max-width: 900px) {
+	.sheet { grid-template-columns: minmax(0, 1fr); }
+	.toc { position: static; }
+	.bar nav { gap: 18px; }
+}
+@media (max-width: 560px) {
+	body { font-size: 17px; }
+	.wrap { width: calc(100% - 36px); }
+	.bar { flex-direction: column; align-items: flex-start; gap: 14px; }
+	.rows div { grid-template-columns: minmax(0, 1fr); }
+}
